@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:יצחק;תמיר;;;
+FN:תמיר יצחק
+ORG:תמיר יצחק סוכנות לביטוח, פנסיה ופיננסים
+TITLE:סוכן ביטוח, פנסיה ופיננסים
+TEL;TYPE=CELL:+972542273544
+TEL;TYPE=WORK,VOICE:+972733348804
+EMAIL;TYPE=WORK:office@tamirfinance.co.il
+ADR;TYPE=WORK:;;גזית 7;פתח תקווה;;;ישראל
+END:VCARD
