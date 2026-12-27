@@ -83,7 +83,7 @@ out=f'''<!DOCTYPE html>
 </html>'''
 # keep names, address, phones and license on one line (text only, not scripts or head)
 import re as _rx
-_KEEP=['פתח תקווה','גזית 7','מור בית השקעות','אלטשולר שחם','ילין לפידות','תמיר יצחק','רשות שוק ההון','הר הביטוח']
+_KEEP=['גזית 7, פתח תקווה','פתח תקווה','גזית 7','מור בית השקעות','אלטשולר שחם','ילין לפידות','תמיר יצחק','רשות שוק ההון','הר הביטוח']
 def nobr(h):
     def fix(t):
         for k in _KEEP:t=t.replace(k,k.replace(' ','\u00a0'))
