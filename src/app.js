@@ -37,6 +37,8 @@ setInterval(()=>{if(still())return;el.classList.add('out');setTimeout(()=>{i=(i+
 
 /* header shrink */
 const hd=$('hd');const onS=()=>hd.classList.toggle('sc2',scrollY>40||hd.hasAttribute('data-solid'));addEventListener('scroll',onS,{passive:true});onS();
+const bgr=$('burger'),mnv=$('mnav');if(bgr&&mnv){const setM=o=>{bgr.setAttribute('aria-expanded',o?'true':'false');bgr.setAttribute('aria-label',o?'סגירת תפריט':'פתיחת תפריט');mnv.hidden=!o;hd.classList.toggle('mopen',o)};bgr.addEventListener('click',e=>{e.stopPropagation();setM(mnv.hidden)});mnv.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});document.addEventListener('click',e=>{if(!mnv.hidden&&!hd.contains(e.target))setM(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!mnv.hidden){setM(false);bgr.focus()}});addEventListener('resize',()=>{if(innerWidth>1120&&!mnv.hidden)setM(false)})}
+{let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,dy=y-ly;if(innerWidth>1120||y<120||(mnv&&!mnv.hidden)){hd.classList.remove('hid');ly=y;return}if(dy>8){hd.classList.add('hid');ly=y}else if(dy<-8){hd.classList.remove('hid');ly=y}},{passive:true})}
 
 /* reveal, count-up, bars */
 const bars=[...document.querySelectorAll('.fl')];if(!rm)bars.forEach(b=>b.style.width='0');

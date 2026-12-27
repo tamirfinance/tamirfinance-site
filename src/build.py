@@ -1,5 +1,5 @@
 import json,sys,html
-sys.path.insert(0,'/home/user/v9');import content as C
+import os;SRC=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,SRC);import content as C
 IC={'coin':'<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-.8-1.5-1.3-2.8-1.3-1.7 0-2.8.8-2.8 2s1.1 1.7 2.8 2 2.8.8 2.8 2-1.1 2.1-2.8 2.1c-1.3 0-2.4-.5-2.9-1.4M12 6.5v1.4M12 16.1v1.4"/>',
 'trend':'<path d="M3 17l5.5-5.5 4 4L21 7"/><path d="M15 7h6v6"/>','scale':'<path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/>',
 'grad':'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4c1.5 1.4 3.4 2 5.5 2s4-.6 5.5-2v-4M21.5 9.5v5"/>',
@@ -42,13 +42,13 @@ Q=[dict(c='חיסכון פנסיוני',q='האם אתם יודעים כמה כ�
  dict(c='הגנה על המשפחה',q='האם יש למשפחה ביטוח חיים, בנוסף לביטוח המשכנתא?',t='ביטוח חיים למשפחה',r='ביטוח המשכנתא משלם לבנק, לא למשפחה.',a='life'),
  dict(c='פרישה',q='האם אתם יודעים מה תהיה הקצבה החודשית הצפויה שלכם בפרישה?',t='הערכת הקצבה ותכנון פרישה',r='ככל שבודקים מוקדם יותר, יש יותר מקום לשפר.',a='retirement')]
 FL=''.join(f'<li><a href="/{i}/">{by[i]["svc"]}</a></li>' for i in ['savings-policy','gemel','study-fund','pension','retirement','health','life','employers'])
-body=open('/home/user/v9/body.html',encoding='utf-8').read()
+body=open(SRC+'/body.html',encoding='utf-8').read()
 rep={'%MQ%':mq,'%CO%':co,'%COL%':col,'%SV_A%':''.join(card(x,big=(k<2),d=k) for k,x in enumerate(C.SV_A)),'%SV_B%':''.join(card(x,d=k) for k,x in enumerate(C.SV_B)),
 '%SV_C%':''.join(card(x,d=k) for k,x in enumerate(C.SV_C)),'%SV_D%':''.join(card(x) for x in C.SV_D),'%KB%':''.join(kb(x,k%3) for k,x in enumerate(C.KB)),
 '%ARTS%':''.join(art(a) for a in C.A if a.get('legal')),'%FLINKS%':FL}
 for k,v in rep.items():body=body.replace(k,v)
-js=open('/home/user/v9/app.js',encoding='utf-8').read().replace('%QDATA%',json.dumps(Q,ensure_ascii=False)).replace('%PAGES%',json.dumps(PAGES))
-css=open('/home/user/v9/head.css',encoding='utf-8').read()
+js=open(SRC+'/app.js',encoding='utf-8').read().replace('%QDATA%',json.dumps(Q,ensure_ascii=False)).replace('%PAGES%',json.dumps(PAGES))
+css=open(SRC+'/head.css',encoding='utf-8').read()
 desc='אתר תדמית יוקרתי בעברית לסוכנות ביטוח, פנסיה ופיננסים. פתיח כהה עם רקע מונפש של קווים כתומים וכחולים וכותרת ענקית, נתוני הסוכנות שעולים בגלילה, תחומי פעילות שנפתחים לכתבות מלאות, גרף שנות חיסכון, שלבי עבודה, ציר תכנון פרישה, בדיקה פיננסית אישית עם ציון, מרכז ידע וטופס פנייה למשרד.'
 ld=json.dumps({"@context":"https://schema.org","@type":"InsuranceAgency","name":"תמיר יצחק סוכנות לביטוח, פנסיה ופיננסים","alternateName":"תמיר ביטוח ופיננסים","telephone":"+972-73-3348804","email":"office@tamirfinance.co.il","address":{"@type":"PostalAddress","streetAddress":"גזית 7","addressLocality":"פתח תקווה","addressCountry":"IL"},"areaServed":"IL","founder":{"@type":"Person","name":"תמיר יצחק"}},ensure_ascii=False).replace('<','\\u003c')
 out=f'''<!DOCTYPE html>
@@ -81,13 +81,23 @@ out=f'''<!DOCTYPE html>
 {js}</script>
 </body>
 </html>'''
-open(sys.argv[1],'w',encoding='utf-8').write(out);print('built',len(out))
+# keep names, address, phones and license on one line (text only, not scripts or head)
+import re as _rx
+_KEEP=['גזית 7, פתח תקווה','פתח תקווה','גזית 7','מור בית השקעות','אלטשולר שחם','ילין לפידות','תמיר יצחק','רשות שוק ההון','הר הביטוח']
+def nobr(h):
+    def fix(t):
+        for k in _KEEP:t=t.replace(k,k.replace(' ','\u00a0'))
+        t=_rx.sub(r'(?<![\w-])(0\d{1,2})-(\d{7})(?!\d)',lambda m:'<span class="nw">'+m.group(0)+'</span>',t)
+        return t
+    parts=_rx.split(r'(<head>.*?</head>|<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)',h,flags=_rx.S)
+    return ''.join(x if (x.startswith('<')) else fix(x) for x in parts)
+open(sys.argv[1],'w',encoding='utf-8').write(nobr(out));print('built',len(out))
 
 # ---------- standalone article pages ----------
 if len(sys.argv)>2:
     import os,re as _re
     D=sys.argv[2];BASE='https://tamirfinance.co.il'
-    raw=open('/home/user/v9/body.html',encoding='utf-8').read()
+    raw=open(SRC+'/body.html',encoding='utf-8').read()
     hdr=raw[raw.index('<header id="hd">'):raw.index('</header>')+9]
     hdr=hdr.replace('<header id="hd">','<header id="hd" class="sc2" data-solid>').replace('href="#top"','href="/"').replace('aria-label="תמיר ביטוח ופיננסים, לראש העמוד"','aria-label="תמיר ביטוח ופיננסים, לדף הבית"')
     hdr=_re.sub(r'href="#(about|services|process|retirement|knowledge|check)"',r'href="/#\1"',hdr)
@@ -168,7 +178,7 @@ if len(sys.argv)>2:
 </body>
 </html>'''
         os.makedirs(f'{D}/{i}',exist_ok=True)
-        open(f'{D}/{i}/index.html','w',encoding='utf-8').write(page)
+        open(f'{D}/{i}/index.html','w',encoding='utf-8').write(nobr(page))
     sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>'+BASE+'/</loc></url>\n'+''.join(f'<url><loc>{BASE}/{x}/</loc></url>\n' for x in PAGES)+'<url><loc>'+BASE+'/card/</loc></url>\n</urlset>\n'
     open(f'{D}/sitemap.xml','w',encoding='utf-8').write(sm)
     print('pages',len(PAGES))
