@@ -48,6 +48,7 @@ rep={'%MQ%':mq,'%CO%':co,'%COL%':col,'%SV_A%':''.join(card(x,big=(k<2),d=k) for 
 '%ARTS%':''.join(art(a) for a in C.A if a.get('legal')),'%FLINKS%':FL}
 for k,v in rep.items():body=body.replace(k,v)
 js=open(SRC+'/app.js',encoding='utf-8').read().replace('%QDATA%',json.dumps(Q,ensure_ascii=False)).replace('%PAGES%',json.dumps(PAGES))
+FC=json.load(open(SRC+'/forms.json',encoding='utf-8'));js=js.replace('%TF_FORM%',FC['endpoint']).replace('%TF_TS%',FC['turnstile_sitekey'])
 css=open(SRC+'/head.css',encoding='utf-8').read()
 desc='אתר תדמית יוקרתי בעברית לסוכנות ביטוח, פנסיה ופיננסים. פתיח כהה עם רקע מונפש של קווים כתומים וכחולים וכותרת ענקית, נתוני הסוכנות שעולים בגלילה, תחומי פעילות שנפתחים לכתבות מלאות, גרף שנות חיסכון, שלבי עבודה, ציר תכנון פרישה, בדיקה פיננסית אישית עם ציון, מרכז ידע וטופס פנייה למשרד.'
 ld=json.dumps({"@context":"https://schema.org","@type":"InsuranceAgency","name":"תמיר יצחק סוכנות לביטוח, פנסיה ופיננסים","alternateName":"תמיר ביטוח ופיננסים","telephone":"+972-73-3348804","email":"office@tamirfinance.co.il","address":{"@type":"PostalAddress","streetAddress":"גזית 7","addressLocality":"פתח תקווה","addressCountry":"IL"},"areaServed":"IL","founder":{"@type":"Person","name":"תמיר יצחק"}},ensure_ascii=False).replace('<','\\u003c')
@@ -182,3 +183,7 @@ if len(sys.argv)>2:
     sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>'+BASE+'/</loc></url>\n'+''.join(f'<url><loc>{BASE}/{x}/</loc></url>\n' for x in PAGES)+'<url><loc>'+BASE+'/card/</loc></url>\n</urlset>\n'
     open(f'{D}/sitemap.xml','w',encoding='utf-8').write(sm)
     print('pages',len(PAGES))
+    # card page
+    cs=open(SRC+'/card.index.html',encoding='utf-8').read().replace('%TF_FORM%',FC['endpoint']).replace('%TF_TS%',FC['turnstile_sitekey'])
+    if '.nw{' not in cs: cs=cs.replace('</style>','.nw{white-space:nowrap}</style>',1)
+    os.makedirs(D+'/card',exist_ok=True);open(D+'/card/index.html','w',encoding='utf-8').write(nobr(cs))

@@ -113,7 +113,7 @@ h1{font:700 76px/.88 var(--x);margin:0;letter-spacing:0;text-shadow:0 8px 30px r
 .slog{margin:22px 0 0;font:700 38px/1 var(--x);color:#fff}
 .slog em{font-style:normal;color:var(--or)}
 .tag{margin:12px auto 0;color:#cfdbea;font-size:16px;max-width:21em;font-weight:400}
-.acts{position:relative;z-index:4;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px 6px;margin-top:-66px}
+.acts{position:relative;z-index:4;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 20px 6px;margin-top:-66px}
 .act{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--tx);font-size:14px;font-weight:600;padding:16px 6px 14px;border-radius:20px;background:#fff;border:1px solid var(--ln);box-shadow:0 14px 34px rgba(4,15,32,.18);transition:transform .2s,box-shadow .2s}
 .act:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(8,29,56,.1)}
 .act i{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:var(--navy);color:#fff}
@@ -175,6 +175,7 @@ footer p{margin:3px 0}
 .lead button{margin-top:14px;width:100%;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:700 17px var(--d);cursor:pointer}
 .lead button:disabled{opacity:.7}.lead #lmsg{margin:10px 0 0;font:600 15px var(--d);color:var(--tx)}.lead.sent #lmsg{color:#11743a}
 .lead .lnote{margin:8px 0 0;font:13px var(--d);color:var(--tx2)}
+.save{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 20px 0;padding:17px 18px;border-radius:18px;background:var(--navy);color:#fff;text-decoration:none;font:700 18px var(--d);box-shadow:0 12px 28px rgba(8,29,56,.22);transition:transform .2s,box-shadow .2s}.save:hover{transform:translateY(-2px)}.save svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.save:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 .hp{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
@@ -194,12 +195,13 @@ footer p{margin:3px 0}
   <nav class="acts" aria-label="יצירת קשר">
     <a class="act w" href="https://wa.me/972542273544?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%AA%D7%9E%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%9B%D7%A8%D7%98%D7%99%D7%A1%20%D7%94%D7%91%D7%99%D7%A7%D7%95%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></i>וואטסאפ</a>
     <a class="act" href="tel:0542273544"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i>נייד</a>
-    <a class="act o" id="vcf" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0D%0AVERSION%3A3.0%0D%0AN%3A%D7%99%D7%A6%D7%97%D7%A7%3B%D7%AA%D7%9E%D7%99%D7%A8%3B%3B%3B%0D%0AFN%3A%D7%AA%D7%9E%D7%99%D7%A8%20%D7%99%D7%A6%D7%97%D7%A7%0D%0AORG%3A%D7%AA%D7%9E%D7%99%D7%A8%20%D7%99%D7%A6%D7%97%D7%A7%20%D7%A1%D7%95%D7%9B%D7%A0%D7%95%D7%AA%20%D7%9C%D7%91%D7%99%D7%98%D7%95%D7%97%2C%20%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%95%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%9D%0D%0ATITLE%3A%D7%A1%D7%95%D7%9B%D7%9F%20%D7%91%D7%99%D7%98%D7%95%D7%97%2C%20%D7%A4%D7%A0%D7%A1%D7%99%D7%94%20%D7%95%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%9D%0D%0ATEL%3BTYPE%3DCELL%3A%2B972542273544%0D%0ATEL%3BTYPE%3DWORK%2CVOICE%3A%2B972733348804%0D%0AEMAIL%3BTYPE%3DWORK%3Aoffice%40tamirfinance.co.il%0D%0AADR%3BTYPE%3DWORK%3A%3B%3B%D7%92%D7%96%D7%99%D7%AA%207%3B%D7%A4%D7%AA%D7%97%20%D7%AA%D7%A7%D7%95%D7%95%D7%94%3B%3B%3B%D7%99%D7%A9%D7%A8%D7%90%D7%9C%0D%0AEND%3AVCARD%0D%0A" download="tamir-yitzhak.vcf"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.2-5.8 6.5-5.8 1.3 0 2.5.3 3.5.9M18 14v6M15 17h6"/></svg></i>לאנשי הקשר</a>
+
   </nav>
+  <a class="save" id="vcf" href="/card/tamir-yitzhak.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.2-5.8 6.5-5.8 1.3 0 2.5.3 3.5.9M18 14v6M15 17h6"/></svg><span>שמירה באנשי הקשר</span></a>
   <a class="cta" href="#lead" aria-controls="lead"><span><b>לתיאום פגישת היכרות</b><small>בדיקה מקצועית של הפנסיה, החיסכון והביטוחים</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
   <details class="lead" id="lead"><summary>השארת פרטים לפגישת היכרות</summary>
-    <form id="lf" name="kartis" method="POST" action="/card/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-      <input type="hidden" name="form-name" value="kartis"><input type="hidden" name="subject" value="בקשה לפגישת היכרות מהאתר (כרטיס ביקור)">
+    <form id="lf" name="kartis" novalidate>
+      <input type="hidden" name="subject" value="בקשה לפגישת היכרות מהאתר (כרטיס ביקור)">
       <p class="hp" aria-hidden="true"><label>לא למלא: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <label for="l1">שם מלא</label><input id="l1" name="n" autocomplete="name" required aria-required="true">
       <label for="l2">טלפון</label><input id="l2" name="p" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true">
@@ -263,11 +265,8 @@ window.__fxgo=()=>{if(!run&&vis){run=true;requestAnimationFrame(loop)}};requestA
 (()=>{const b=document.getElementById('pz');if(!b)return;b.addEventListener('click',()=>{const on=!document.documentElement.classList.contains('still');document.documentElement.classList.toggle('still',on);b.setAttribute('aria-pressed',on);window.__still=on;if(!on&&window.__fxgo)window.__fxgo()})})();
 
 
-(async()=>{const a=document.getElementById('vcf');if(!a)return;let t='';try{t=decodeURIComponent(a.getAttribute('href').split(',')[1])}catch(e){return}
- let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(e){}
- if(dl){a.addEventListener('click',async e=>{e.preventDefault();try{await dl.save({filename:'tamir-yitzhak.vcf',data:new Blob([t],{type:'text/vcard'})})}catch(err){}});return}
- if(/tamirfinance\.co\.il$/.test(location.hostname)){a.href='/card/tamir-yitzhak.vcf';a.removeAttribute('download');return}
- if(window.Blob){try{a.href=URL.createObjectURL(new Blob([t],{type:'text/vcard;charset=utf-8'}))}catch(e){}}})();
+(async()=>{const a=document.getElementById('vcf');if(!a)return;let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(e){}
+ if(dl)a.addEventListener('click',async e=>{e.preventDefault();try{const t=await fetch(a.href).then(r=>r.blob());await dl.save({filename:'tamir-yitzhak.vcf',data:t})}catch(err){}})})();
 {
 
 }
@@ -277,13 +276,18 @@ window.__fxgo=()=>{if(!run&&vis){run=true;requestAnimationFrame(loop)}};requestA
 <script>
 (()=>{const f=document.getElementById('lf');if(!f)return;const m=document.getElementById('lmsg'),d=document.getElementById('lead');
 document.querySelectorAll('a[href="#lead"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>f.elements.n.focus({preventScroll:true}),400)}));
-f.addEventListener('submit',e=>{e.preventDefault();const n=f.elements.n.value.trim(),p=f.elements.p.value.trim();
+const TF_FORM='%TF_FORM%',TF_TS='%TF_TS%';let tsP=null,tsId=null;
+function tsLoad(){if(!TF_TS)return Promise.resolve(null);if(!tsP)tsP=new Promise(r=>{window.tfTsReady=()=>r(window.turnstile);const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tfTsReady';sc.async=true;sc.onerror=()=>r(null);document.head.appendChild(sc)});return tsP}
+function tsPrep(){if(!TF_TS||tsId!==null)return;tsId=-1;tsLoad().then(t=>{if(!t)return;const box=document.createElement('div');box.className='ts';f.insertBefore(box,f.querySelector('button'));tsId=t.render(box,{sitekey:TF_TS,language:'he',appearance:'interaction-only',action:'kartis'})})}
+async function tsToken(){if(!TF_TS)return'';tsPrep();const t=await tsLoad();if(!t)return'';for(let i=0;i<40;i++){if(tsId>=0){const v=t.getResponse(tsId);if(v)return v}await new Promise(r=>setTimeout(r,250))}return''}
+['focusin','pointerdown'].forEach(ev=>f.addEventListener(ev,tsPrep,{once:true}));
+f.addEventListener('submit',async e=>{e.preventDefault();const n=f.elements.n.value.trim(),p=f.elements.p.value.trim();
  if(!n||!p){m.textContent='נא למלא שם וטלפון.';(n?f.elements.p:f.elements.n).focus();return}
  if(!/^[0-9+\-\s()]{9,15}$/.test(p)){m.textContent='נא לבדוק את מספר הטלפון.';f.elements.p.focus();return}
- f.elements.subject.value='פגישת היכרות מהאתר (כרטיס ביקור): '+n;const b=f.querySelector('button');b.disabled=true;m.textContent='שולחים…';
- fetch('/card/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
- .then(r=>{if(!r.ok)throw 0;d.classList.add('sent');m.textContent='תודה! הפרטים התקבלו, ונחזור אליכם בהקדם.';f.elements.n.value='';f.elements.p.value='';b.textContent='נשלח'})
- .catch(()=>{b.disabled=false;m.innerHTML='השליחה לא הצליחה. אפשר להתקשר ל-<a href="tel:0542273544">054-2273544</a>.'})})})();
+ const b=f.querySelector('button');b.disabled=true;b.textContent='שולח…';m.textContent='';
+ try{const r=await fetch(TF_FORM,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({form:'kartis',n,p,hp:f.elements['bot-field'].value,page:location.pathname,token:await tsToken()})});const j=await r.json();if(!j.ok)throw j;
+  d.classList.add('sent');m.textContent='תודה! הפרטים התקבלו, ונחזור אליכם בהקדם.';f.elements.n.value='';f.elements.p.value='';b.textContent='נשלח ✓'}
+ catch(err){b.disabled=false;b.textContent='שליחת הפרטים';if(tsId>=0&&window.turnstile)try{turnstile.reset(tsId)}catch(x){}m.innerHTML='השליחה לא הצליחה. אפשר לנסות שוב או להתקשר ל-<a href="tel:0542273544">054-2273544</a>.'}})})();
 </script>
 </body>
 </html>

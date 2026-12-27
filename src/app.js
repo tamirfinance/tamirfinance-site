@@ -83,17 +83,26 @@ function result(){const tot=ans.reduce((a,b)=>a+b,0),sc=Math.round(tot/(Q.length
  const body=`שלום,\nביצעתי את הבדיקה הפיננסית באתר. הציון שלי: ${sc}.\n\nנושאים לבדיקה:\n${list.map(q=>'- '+q.t).join('\n')||'- סקירה שנתית'}\n\nשם:\nטלפון:\n`;
  $('rscore').value=sc;$('rtopics').value=list.map(q=>q.t).join(', ')||'סקירה שנתית';
  qz.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}
-$('rre').addEventListener('click',()=>{ans.fill(null);i=0;qz.classList.remove('done');const rf=$('rform');rf.classList.remove('sent');const b=rf.querySelector('button[type=submit]');b.disabled=false;b.textContent='שליחת הסיכום לסוכנות';$('rmsg').textContent='';show()});show()})();
+$('rre').addEventListener('click',()=>{ans.fill(null);i=0;qz.classList.remove('done');const rf=$('rform');rf.classList.remove('sent');const b=rf.querySelector('button[type=submit]');b.disabled=false;b.textContent='שליחת הסיכום לסוכנות';$('rmsg').textContent='';tsReset(rf);show()});show()})();
 
-/* contact form -> prepared email to the office */
-/* forms are sent directly to the office (Netlify Forms), no mail app */
+/* forms: sent to the office (Google Sheet + mail), protected by honeypot + Cloudflare Turnstile */
+const TF_FORM='%TF_FORM%',TF_TS='%TF_TS%';
+let tsP=null;const tsW=new Map();
+function tsLoad(){if(!TF_TS)return Promise.resolve(null);if(!tsP)tsP=new Promise(r=>{window.tfTsReady=()=>r(window.turnstile);const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tfTsReady';sc.async=true;sc.onerror=()=>r(null);document.head.appendChild(sc)});return tsP}
+function tsPrep(f){if(!TF_TS||tsW.has(f))return;tsW.set(f,null);tsLoad().then(t=>{if(!t)return;let box=f.querySelector('.ts');if(!box){box=document.createElement('div');box.className='ts';const b=f.querySelector('button[type=submit]');b.parentNode.insertBefore(box,b.closest('.ract')||b)}tsW.set(f,t.render(box,{sitekey:TF_TS,language:'he',appearance:'interaction-only',action:f.name}))})}
+async function tsToken(f){if(!TF_TS)return'';tsPrep(f);const t=await tsLoad();if(!t)return'';for(let i=0;i<40;i++){const id=tsW.get(f);if(id!=null){const v=t.getResponse(id);if(v)return v}await new Promise(r=>setTimeout(r,250))}return''}
+function tsReset(f){const id=tsW.get(f);if(id!=null&&window.turnstile)try{turnstile.reset(id)}catch(e){}}
+document.querySelectorAll('form#fm,form#rform').forEach(f=>{['focusin','pointerdown'].forEach(ev=>f.addEventListener(ev,()=>tsPrep(f),{once:true}))});
+async function postForm(f){const g=k=>f.elements[k]?String(f.elements[k].value||''):'';
+ const body={form:f.name,n:g('n').trim(),p:g('p').trim(),s:g('s'),m:g('m'),score:g('score'),topics:g('topics'),hp:g('bot-field'),page:location.pathname,token:await tsToken(f)};
+ const r=await fetch(TF_FORM,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+ const j=await r.json();if(!j.ok)throw j;return j}
 function sendForm(f,msg,okText){const n=f.elements.n.value.trim(),p=f.elements.p.value.trim();
  if(!n||!p){msg.textContent='נא למלא שם וטלפון.';(n?f.elements.p:f.elements.n).focus();return}
  if(!/^[0-9+\-\s()]{9,15}$/.test(p)){msg.textContent='נא לבדוק את מספר הטלפון.';f.elements.p.focus();return}
- const btn=f.querySelector('button[type=submit]');btn.disabled=true;msg.textContent='שולחים…';
- fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
- .then(r=>{if(!r.ok)throw 0;f.classList.add('sent');msg.textContent=okText;f.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(x=>{if(x.name!=='bot-field')x.value=''});btn.textContent='נשלח';})
- .catch(()=>{btn.disabled=false;msg.innerHTML='השליחה לא הצליחה. אפשר להתקשר ל-<a href="tel:0733348804">073-3348804</a> או לכתוב ל-<a href="mailto:office@tamirfinance.co.il">office@tamirfinance.co.il</a>.'})}
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;const bt=btn.textContent;btn.textContent='שולח…';msg.textContent='';
+ postForm(f).then(()=>{f.classList.add('sent');msg.textContent=okText;f.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(x=>{if(x.name==='bot-field')return;x.tagName==='SELECT'?x.selectedIndex=0:x.value=''});btn.textContent='נשלח ✓';})
+ .catch(()=>{btn.disabled=false;btn.textContent=bt;tsReset(f);msg.innerHTML='השליחה לא הצליחה. אפשר לנסות שוב, להתקשר ל-<a href="tel:0733348804">073-3348804</a> או לכתוב ל-<a href="mailto:office@tamirfinance.co.il">office@tamirfinance.co.il</a>.'})}
 /* meeting buttons go to the in-page form and put the cursor in the name field */
 document.querySelectorAll('a[href="#contact"]').forEach(l=>l.addEventListener('click',()=>setTimeout(()=>{const n=$('fm').elements.n;if(n)n.focus({preventScroll:true})},rm?0:700)));
 $('fm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;f.elements.subject.value='פגישת היכרות מהאתר: '+f.elements.n.value.trim()+' ('+f.elements.s.value+')';sendForm(f,$('fmsg'),'תודה! הפנייה התקבלה במשרד, ונחזור אליכם בהקדם.')});
