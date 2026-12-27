@@ -81,7 +81,17 @@ out=f'''<!DOCTYPE html>
 {js}</script>
 </body>
 </html>'''
-open(sys.argv[1],'w',encoding='utf-8').write(out);print('built',len(out))
+# keep names, address, phones and license on one line (text only, not scripts or head)
+import re as _rx
+_KEEP=['פתח תקווה','גזית 7','מור בית השקעות','אלטשולר שחם','ילין לפידות','תמיר יצחק','רשות שוק ההון','הר הביטוח']
+def nobr(h):
+    def fix(t):
+        for k in _KEEP:t=t.replace(k,k.replace(' ','\u00a0'))
+        t=_rx.sub(r'(?<![\w-])(0\d{1,2})-(\d{7})(?!\d)',lambda m:'<span class="nw">'+m.group(0)+'</span>',t)
+        return t
+    parts=_rx.split(r'(<head>.*?</head>|<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)',h,flags=_rx.S)
+    return ''.join(x if (x.startswith('<')) else fix(x) for x in parts)
+open(sys.argv[1],'w',encoding='utf-8').write(nobr(out));print('built',len(out))
 
 # ---------- standalone article pages ----------
 if len(sys.argv)>2:
@@ -168,7 +178,7 @@ if len(sys.argv)>2:
 </body>
 </html>'''
         os.makedirs(f'{D}/{i}',exist_ok=True)
-        open(f'{D}/{i}/index.html','w',encoding='utf-8').write(page)
+        open(f'{D}/{i}/index.html','w',encoding='utf-8').write(nobr(page))
     sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>'+BASE+'/</loc></url>\n'+''.join(f'<url><loc>{BASE}/{x}/</loc></url>\n' for x in PAGES)+'<url><loc>'+BASE+'/card/</loc></url>\n</urlset>\n'
     open(f'{D}/sitemap.xml','w',encoding='utf-8').write(sm)
     print('pages',len(PAGES))

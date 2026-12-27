@@ -603,3 +603,4 @@ section:not(.num):not(.ret):not(.time):not(.hero) h2 em{color:var(--orl)}
 @media(max-width:560px){header .hc .b1{display:none}.mnav:not([hidden]){width:calc(100% - 20px)}}
 @media(max-width:1120px){header{transition:transform .32s cubic-bezier(.2,.7,.2,1)}header.hid:not(.mopen):not(:focus-within){transform:translateY(calc(-100% - 24px))}}
 @media(max-width:1120px) and (prefers-reduced-motion:reduce){header{transition:none}}
+.nw{white-space:nowrap}
