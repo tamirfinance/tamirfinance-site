@@ -115,6 +115,7 @@ if len(sys.argv)>2:
 .crumb a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .crumb span{margin:0 6px;color:#8a99ad}
 .rbody .afoot .btn{min-height:48px}
+.rbody p a,.rbody li a{color:#1d4f86;text-decoration:underline;text-underline-offset:3px}
 .rel{margin:8px clamp(22px,5vw,56px) 40px;padding:22px 24px;border:1px solid var(--ln);border-radius:22px;background:#f6f8fb}
 .rel h2{font:700 21px/1.3 var(--d);margin:0 0 10px;color:var(--ink)}
 .rel ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 18px}
@@ -122,9 +123,10 @@ if len(sys.argv)>2:
 @media(max-width:560px){.apw{padding-top:92px}}
 '''
     WAB='<a class="btn bwa owa" href="https://wa.me/972508883320?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%AA%D7%9E%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener">וואטסאפ למשרד</a>'
-    TOPIC={'savings-policy':'פוליסת חיסכון / גמל להשקעה','gemel':'פוליסת חיסכון / גמל להשקעה','compare':'פוליסת חיסכון / גמל להשקעה','study-fund':'בדיקת תיק פנסיוני וחיסכון','pension':'בדיקת תיק פנסיוני וחיסכון','retirement':'תכנון פרישה','health':'ביטוח בריאות / חיים / אובדן כושר','life':'ביטוח בריאות / חיים / אובדן כושר','disability':'ביטוח בריאות / חיים / אובדן כושר','mortgage':'ביטוח חיים למשכנתא','employers':'הסדר פנסיוני למעסיקים'}
+    TOPIC={'savings-policy':'פוליסת חיסכון / גמל להשקעה','gemel':'פוליסת חיסכון / גמל להשקעה','compare':'פוליסת חיסכון / גמל להשקעה','study-fund':'בדיקת תיק פנסיוני וחיסכון','pension':'בדיקת תיק פנסיוני וחיסכון','retirement':'תכנון פרישה','health':'ביטוח בריאות / חיים / אובדן כושר','life':'ביטוח בריאות / חיים / אובדן כושר','disability':'ביטוח בריאות / חיים / אובדן כושר','mortgage':'ביטוח חיים למשכנתא','employers':'הסדר פנסיוני למעסיקים','old-pension-funds':'בדיקת תיק פנסיוני וחיסכון'}
     def esc(s):return html.escape(s,quote=True)
     def desc(a):
+        if a.get('meta'):return a['meta']
         t=_re.sub('<[^>]+>','',a['lead']).strip()
         if len(t)>158:t=t[:155].rsplit(' ',1)[0]+'…'
         return t
@@ -137,7 +139,7 @@ if len(sys.argv)>2:
         rel=''.join(f'<li><a href="/{x}/">{by[x]["title"]}</a></li>' for x in PAGES if x!=i)
         ldj=json.dumps([{"@context":"https://schema.org","@type":"Article","headline":a['title'],"description":desc(a),"inLanguage":"he","mainEntityOfPage":url,"author":{"@type":"Organization","name":"תמיר יצחק סוכנות לביטוח, פנסיה ופיננסים","url":BASE+'/'},"publisher":{"@type":"Organization","name":"תמיר ביטוח ופיננסים","logo":{"@type":"ImageObject","url":BASE+'/logo.png'}}},
             {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"דף הבית","item":BASE+'/'},{"@type":"ListItem","position":2,"name":a['title'],"item":url}]}],ensure_ascii=False)
-        title=f'{a["title"]} | תמיר ביטוח ופיננסים'
+        title=f'{a.get("seo") or a["title"]} | תמיר ביטוח ופיננסים'
         pj=js
         page=f'''<!DOCTYPE html>
 <html lang="he" dir="rtl" class="nojs">
