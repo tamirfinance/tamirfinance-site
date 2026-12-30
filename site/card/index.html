@@ -186,8 +186,8 @@ footer p{margin:3px 0}
 .gbadge b{font:800 15px var(--d);color:var(--ink)}
 .glogo{width:16px;height:16px;flex:none}
 .rvst{display:inline-flex;gap:1px;direction:ltr}.rvst i{width:12px;height:12px;display:inline-flex}.rvst svg{width:100%;height:100%;fill:#f5b301}
-.rvt-m{overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.rvt-m:focus-visible{outline:3px solid var(--or2);outline-offset:-3px}
+.rvt-m{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.rvt-m:focus-visible{outline:3px solid var(--or2);outline-offset:-3px}.rvt-m::-webkit-scrollbar{display:none}
 .rvt-v{display:flex;width:max-content}
 .rvt-l{list-style:none;margin:0;padding:4px 0 8px;display:flex;align-items:stretch;gap:10px;padding-inline-end:10px}
 .rvc{direction:rtl;flex:none;width:240px;background:#fff;border:1.5px solid var(--ln);border-radius:16px;padding:12px 14px 10px;display:flex;flex-direction:column}
@@ -198,9 +198,8 @@ footer p{margin:3px 0}
 .rvt-c .rvt-f>span{flex-basis:100%}
 .rvt-f a{color:var(--navy);font-weight:600}
 .rvt-w{display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:6px 14px;border-radius:999px;border:1.5px solid var(--ln);background:#fff;font-size:13px}
-@media(prefers-reduced-motion:no-preference){.rvt-v{animation:rvtm 45s linear infinite}.rvt-m:hover .rvt-v,.rvt-m:focus .rvt-v,.rvt-m.rvp .rvt-v{animation-play-state:paused}@keyframes rvtm{to{transform:translateX(-50%)}}}
-@media(prefers-reduced-motion:reduce){.rvt-m{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.rvt-l[aria-hidden]{display:none}}
-.still .rvt-v{animation:none!important}.still .rvt-m{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.still .rvt-l[aria-hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.rvt-m{-webkit-mask-image:none;mask-image:none}.rvt-l[aria-hidden]{display:none}}
+.still .rvt-m{-webkit-mask-image:none;mask-image:none}.still .rvt-l[aria-hidden]{display:none}
 </style>
 </head>
 <body>
@@ -264,7 +263,23 @@ footer p{margin:3px 0}
   </footer>
 </main>
 <script>
-document.querySelectorAll('.rvt-m').forEach(m=>{let t;m.addEventListener('touchstart',()=>{clearTimeout(t);m.classList.add('rvp')},{passive:true});m.addEventListener('touchend',()=>{t=setTimeout(()=>m.classList.remove('rvp'),2500)},{passive:true})});
+/* reviews strip: runs by itself, stops while touched or hovered, can be swiped by hand, resumes 2.5s after */
+document.querySelectorAll('.rvt-m').forEach(m=>{const SPD=+(m.dataset.spd||24);let x=0,last=0,hold=0,t=null,auto=true;
+const stillNow=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('a11y-still')||document.documentElement.classList.contains('still');
+const half=()=>m.scrollWidth/2;
+const stop=()=>{hold++;clearTimeout(t)};
+const go=(ms)=>{clearTimeout(t);t=setTimeout(()=>{hold=0;x=m.scrollLeft;last=0},ms)};
+function step(ts){if(!last)last=ts;const dt=Math.min(64,ts-last);last=ts;
+ if(!hold&&!stillNow()&&vis){x+=SPD*dt/1000;const h=half();if(h>0&&x>=h)x-=h;m.scrollLeft=x}
+ requestAnimationFrame(step)}
+let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting;last=0}).observe(m);
+m.addEventListener('touchstart',stop,{passive:true});
+m.addEventListener('touchend',()=>go(2500),{passive:true});m.addEventListener('touchcancel',()=>go(2500),{passive:true});
+m.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')stop()});m.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')go(400)});
+m.addEventListener('wheel',()=>{stop();go(2500)},{passive:true});
+m.addEventListener('focusin',()=>{if(m.matches(':focus-visible'))stop()});m.addEventListener('focusout',()=>go(400));
+m.addEventListener('scroll',()=>{if(hold&&!stillNow()){const h=half();if(h>0){if(m.scrollLeft>=h)m.scrollLeft-=h;else if(m.scrollLeft<=0)m.scrollLeft+=h}}},{passive:true});
+requestAnimationFrame(step)});
 const $=i=>document.getElementById(i);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* hero animated background: silk ribbons of lines, rotating arcs from the logo, rising particles */
 (()=>{const cv=$('fx');if(!cv||!cv.getContext)return;const cx=cv.getContext('2d');let W=0,H=0,dpr=1,t=0,run=true,vis=true;

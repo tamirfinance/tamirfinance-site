@@ -128,5 +128,20 @@ rd&&rd.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...rd.que
  addEventListener('scroll',f,{passive:true});f();
  t.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches||still();scrollTo({top:0,behavior:r?'auto':'smooth'});const tgt=document.getElementById('top')||document.querySelector('h1');if(tgt){if(!tgt.hasAttribute('tabindex'))tgt.setAttribute('tabindex','-1');tgt.focus({preventScroll:true})}})})();
 
-/* reviews ticker: pause while touched, resume a moment after */
-document.querySelectorAll('.rvt-m').forEach(m=>{let t;m.addEventListener('touchstart',()=>{clearTimeout(t);m.classList.add('rvp')},{passive:true});m.addEventListener('touchend',()=>{t=setTimeout(()=>m.classList.remove('rvp'),2500)},{passive:true})});
+/* reviews strip: runs by itself, stops while touched or hovered, can be swiped by hand, resumes 2.5s after */
+document.querySelectorAll('.rvt-m').forEach(m=>{const SPD=+(m.dataset.spd||28);let x=0,last=0,hold=0,t=null,auto=true;
+const stillNow=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('a11y-still')||document.documentElement.classList.contains('still');
+const half=()=>m.scrollWidth/2;
+const stop=()=>{hold++;clearTimeout(t)};
+const go=(ms)=>{clearTimeout(t);t=setTimeout(()=>{hold=0;x=m.scrollLeft;last=0},ms)};
+function step(ts){if(!last)last=ts;const dt=Math.min(64,ts-last);last=ts;
+ if(!hold&&!stillNow()&&vis){x+=SPD*dt/1000;const h=half();if(h>0&&x>=h)x-=h;m.scrollLeft=x}
+ requestAnimationFrame(step)}
+let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting;last=0}).observe(m);
+m.addEventListener('touchstart',stop,{passive:true});
+m.addEventListener('touchend',()=>go(2500),{passive:true});m.addEventListener('touchcancel',()=>go(2500),{passive:true});
+m.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')stop()});m.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')go(400)});
+m.addEventListener('wheel',()=>{stop();go(2500)},{passive:true});
+m.addEventListener('focusin',()=>{if(m.matches(':focus-visible'))stop()});m.addEventListener('focusout',()=>go(400));
+m.addEventListener('scroll',()=>{if(hold&&!stillNow()){const h=half();if(h>0){if(m.scrollLeft>=h)m.scrollLeft-=h;else if(m.scrollLeft<=0)m.scrollLeft+=h}}},{passive:true});
+requestAnimationFrame(step)});
