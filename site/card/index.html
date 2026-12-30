@@ -118,10 +118,10 @@ h1{font:700 76px/.88 var(--x);margin:0;letter-spacing:0;text-shadow:0 8px 30px r
 .act:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(8,29,56,.1)}
 .act i{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:var(--navy);color:#fff}
 .act svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.act.w i{background:#1fa855}.act.w svg{fill:currentColor;stroke:none}
+.act.w i{background:#15803d}.act.w svg{fill:currentColor;stroke:none}
 .act.o i{background:var(--or)}
 .act:focus-visible,.share:focus-visible,.row:focus-visible{outline:3px solid var(--or);outline-offset:3px}
-@media(prefers-reduced-motion:no-preference){.act.w i{animation:p 2.8s ease-in-out infinite}@keyframes p{50%{box-shadow:0 0 0 8px rgba(31,168,85,.14)}}.top>*:not(canvas){animation:up .8s both cubic-bezier(.2,.7,.2,1)}h1{animation-delay:.08s!important}.role{animation-delay:.14s!important}.slog{animation-delay:.2s!important}.tag{animation-delay:.26s!important}.acts{animation:up .8s .26s both cubic-bezier(.2,.7,.2,1)}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+@media(prefers-reduced-motion:no-preference){.act.w i{animation:p 2.8s ease-in-out infinite}@keyframes p{50%{box-shadow:0 0 0 8px rgba(21,128,61,.16)}}.top>*:not(canvas){animation:up .8s both cubic-bezier(.2,.7,.2,1)}h1{animation-delay:.08s!important}.role{animation-delay:.14s!important}.slog{animation-delay:.2s!important}.tag{animation-delay:.26s!important}.acts{animation:up .8s .26s both cubic-bezier(.2,.7,.2,1)}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 20px 0;padding:18px 22px;border-radius:22px;background:var(--or);color:#fff;text-decoration:none;box-shadow:0 14px 30px rgba(240,138,7,.32)}
 .cta b{display:block;font:700 19px var(--d)}.cta small{display:block;font-size:14px;color:#fff3e2}
 .cta svg{width:22px;height:22px;flex:none;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
@@ -174,7 +174,7 @@ footer p{margin:3px 0}
 .lead input:focus{outline:3px solid var(--or2);outline-offset:1px;border-color:var(--navy)}
 .lead button{margin-top:14px;width:100%;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:700 17px var(--d);cursor:pointer}
 .lead button:disabled{opacity:.7}.lead #lmsg{margin:10px 0 0;font:600 15px var(--d);color:var(--tx)}.lead.sent #lmsg{color:#11743a}
-.lead .lnote{margin:8px 0 0;font:13px var(--d);color:var(--tx2)}
+.lead .lnote{margin:8px 0 0;font:13px var(--d);color:var(--tx2)}.lead .lnote a{color:var(--navy);font-weight:600}
 .save{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 20px 0;padding:17px 18px;border-radius:18px;background:var(--navy);color:#fff;text-decoration:none;font:700 18px var(--d);box-shadow:0 12px 28px rgba(8,29,56,.22);transition:transform .2s,box-shadow .2s}.save:hover{transform:translateY(-2px)}.save svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.save:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 .hp{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 </style>
@@ -230,7 +230,7 @@ footer p{margin:3px 0}
       <label for="l2">טלפון</label><input id="l2" name="p" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true">
       <button type="submit">שליחת הפרטים</button>
       <p id="lmsg" role="status" aria-live="polite"></p>
-      <p class="lnote">הפרטים נשלחים ישירות למשרד, ונחזור אליכם לתיאום.</p>
+      <p class="lnote">מסירת הפרטים אינה חובה. הם ישמשו לחזרה אליכם ולתיאום הפגישה בלבד, ונשלחים ישירות למשרד. <a href="/#a-privacy">מדיניות פרטיות</a></p>
     </form>
   </details>
 

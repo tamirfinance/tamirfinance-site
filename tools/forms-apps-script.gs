@@ -22,7 +22,7 @@ function doPost(e) {
       topics: clean_(d.topics, 300), page: clean_(d.page, 200)
     };
     const lock = LockService.getScriptLock(); lock.waitLock(10000);
-    try { sheet_().appendRow([row.when, row.source, row.name, "'" + row.phone, row.topic, row.msg, row.score, row.topics, row.page, 'חדש']); }
+    try { sheet_().appendRow([row.when, row.source, cell_(row.name), "'" + row.phone, cell_(row.topic), cell_(row.msg), cell_(row.score), cell_(row.topics), cell_(row.page), 'חדש']); }
     finally { lock.releaseLock(); }
     mail_(row);
     return out_({ok: true});
@@ -81,6 +81,8 @@ function mail_(r) {
 }
 
 function clean_(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, max); }
+// a value that starts with = + - @ (or tab / line break) would be read by Sheets as a formula: store it as plain text
+function cell_(v) { return /^[=+\-@\t\r\n]/.test(v) ? "'" + v : v; }
 function esc_(s) { return String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
