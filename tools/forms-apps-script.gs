@@ -21,8 +21,14 @@ function doPost(e) {
       topic: clean_(d.s, 80), msg: clean_(d.m, 1500), score: clean_(d.score, 10),
       topics: clean_(d.topics, 300), page: clean_(d.page, 200)
     };
+    row.wa = wa_(phone);
     const lock = LockService.getScriptLock(); lock.waitLock(10000);
-    try { sheet_().appendRow([row.when, row.source, cell_(row.name), "'" + row.phone, cell_(row.topic), cell_(row.msg), cell_(row.score), cell_(row.topics), cell_(row.page), 'חדש']); }
+    try {
+      const sh = sheet_();
+      if (!sh.getRange(1, 11).getValue()) sh.getRange(1, 11).setValue('וואטסאפ');
+      sh.appendRow([row.when, row.source, cell_(row.name), "'" + row.phone, cell_(row.topic), cell_(row.msg), cell_(row.score), cell_(row.topics), cell_(row.page), 'חדש',
+        row.wa ? '=HYPERLINK("' + row.wa + '","שליחת וואטסאפ")' : '']);
+    }
     finally { lock.releaseLock(); }
     mail_(row);
     return out_({ok: true});
@@ -58,7 +64,6 @@ function sheet_() {
 
 function mail_(r) {
   const digits = r.phone.replace(/\D/g, '');
-  const intl = digits.startsWith('0') ? '972' + digits.slice(1) : digits;
   const rows = [['מקור', r.source], ['שם', r.name], ['טלפון', r.phone], ['נושא', r.topic],
     ['הודעה', r.msg], ['ציון בדיקה', r.score], ['נושאים שעלו', r.topics]]
     .filter(x => x[1])
@@ -69,7 +74,7 @@ function mail_(r) {
   const html = '<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5">' +
     '<h2 style="margin:0 0 12px;color:#0b2545">פנייה חדשה מהאתר</h2>' +
     '<table style="border-collapse:collapse;background:#f5f7fa;border-radius:10px">' + rows + '</table>' +
-    '<p style="margin:18px 0">' + btn('https://wa.me/' + intl, 'וואטסאפ ל' + esc_(r.name), '#1a8f4c') +
+    '<p style="margin:18px 0">' + (r.wa ? btn(r.wa, 'שליחת וואטסאפ ל' + esc_(r.name), '#15803d') : '') +
     btn('tel:' + digits, 'התקשרות ' + esc_(r.phone), '#0b2545') + '</p>' +
     '<p style="color:#8a97a5;font-size:12px">נשלח אוטומטית מהטפסים באתר tamirfinance.co.il ונשמר בגיליון "פניות מהאתר".</p></div>';
   MailApp.sendEmail({
@@ -83,6 +88,14 @@ function mail_(r) {
 function clean_(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, max); }
 // a value that starts with = + - @ (or tab / line break) would be read by Sheets as a formula: store it as plain text
 function cell_(v) { return /^[=+\-@\t\r\n]/.test(v) ? "'" + v : v; }
+// WhatsApp link from the phone the visitor typed: 05X / +972 / 972, digits only; no link if it doesn't look like an Israeli number
+function wa_(phone) {
+  let d = String(phone || '').replace(/\D/g, '');
+  if (d.startsWith('00972')) d = d.slice(2);
+  if (d.startsWith('9720')) d = '972' + d.slice(4);
+  else if (d.startsWith('0')) d = '972' + d.slice(1);
+  return /^972[2-9]\d{7,8}$/.test(d) ? 'https://wa.me/' + d : '';
+}
 function esc_(s) { return String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])); }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
@@ -90,6 +103,6 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
 function testRun() {
   const props = PropertiesService.getScriptProperties();
   const s = props.getProperty('TURNSTILE_SECRET'); if (s) props.deleteProperty('TURNSTILE_SECRET');
-  try { doPost({postData: {contents: JSON.stringify({form: 'pniya', n: 'בדיקת מערכת', p: '050-0000000', s: 'בדיקה', m: 'פנייה לבדיקה'})}}); }
+  try { doPost({postData: {contents: JSON.stringify({form: 'pniya', n: 'בדיקת מערכת', p: '054-2273544', s: 'בדיקה', m: 'פנייה לבדיקה'})}}); }
   finally { if (s) props.setProperty('TURNSTILE_SECRET', s); }
 }
