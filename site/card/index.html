@@ -264,6 +264,7 @@ footer p{margin:3px 0}
 </main>
 <script>
 /* reviews strip: runs by itself, stops while touched or hovered, can be swiped by hand, resumes 2.5s after */
+addEventListener('keydown',e=>{if(e.key==='Tab')window.__rvKb=true},true);addEventListener('pointerdown',()=>{window.__rvKb=false},true);addEventListener('touchstart',()=>{window.__rvKb=false},{capture:true,passive:true});
 document.querySelectorAll('.rvt-m').forEach(m=>{const SPD=+(m.dataset.spd||24);let x=0,last=0,hold=0,t=null,auto=true;
 const stillNow=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('a11y-still')||document.documentElement.classList.contains('still');
 const half=()=>m.scrollWidth/2;
@@ -277,7 +278,7 @@ m.addEventListener('touchstart',stop,{passive:true});
 m.addEventListener('touchend',()=>go(2500),{passive:true});m.addEventListener('touchcancel',()=>go(2500),{passive:true});
 m.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')stop()});m.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')go(400)});
 m.addEventListener('wheel',()=>{stop();go(2500)},{passive:true});
-m.addEventListener('focusin',()=>{if(m.matches(':focus-visible'))stop()});m.addEventListener('focusout',()=>go(400));
+m.addEventListener('focusin',()=>{if(window.__rvKb)stop()});m.addEventListener('focusout',()=>go(400));
 m.addEventListener('scroll',()=>{if(hold&&!stillNow()){const h=half();if(h>0){if(m.scrollLeft>=h)m.scrollLeft-=h;else if(m.scrollLeft<=0)m.scrollLeft+=h}}},{passive:true});
 requestAnimationFrame(step)});
 const $=i=>document.getElementById(i);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
