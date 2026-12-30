@@ -49,7 +49,7 @@ _G='<svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FBBC0
 _STAR='<svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>'
 def _stars(n):return '<span class="rvst" role="img" aria-label="'+str(n)+' מתוך 5 כוכבים">'+''.join('<i aria-hidden="true">'+_STAR+'</i>' for _ in range(int(n)))+'</span>'
 def _items():
-    return ''.join('<li class="rvc"><div class="rvc-h">'+_stars(r['stars'])+'<b dir="auto">'+_h.escape(r['name'])+'</b></div><p>'+_h.escape(r['text']).replace('\n','<br>')+'</p><small>'+_h.escape(r['date'])+' · Google</small></li>' for r in _RV['reviews'])
+    return ''.join('<li class="rvc"><div class="rvc-h">'+_stars(r['stars'])+'<b><bdi>'+_h.escape(r['name'])+'</bdi></b></div><p>'+_h.escape(r['text']).replace('\n','<br>')+'</p><small>'+_h.escape(r['date'])+' · Google</small></li>' for r in _RV['reviews'])
 def reviews_ticker(kind):
     cnt=_RV['count'];cs=('ביקורת אחת' if cnt==1 else f'{cnt} ביקורות')
     badge=f'<a class="gbadge" href="{_RV["profile"]}" target="_blank" rel="noopener" aria-label="דירוג {_RV["rating"]} מתוך 5, {cs} ב-Google">{_G}<b>{_RV["rating"]}</b>{_stars(5)}<span>{cs}</span></a>'
