@@ -127,3 +127,6 @@ rd&&rd.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...rd.que
  const f=()=>{const v=scrollY>innerHeight*.8;if(v===on)return;on=v;if(v){t.hidden=false;requestAnimationFrame(()=>t.classList.add('on'))}else{t.classList.remove('on');setTimeout(()=>{if(!on)t.hidden=true},260)}};
  addEventListener('scroll',f,{passive:true});f();
  t.addEventListener('click',()=>{const r=matchMedia('(prefers-reduced-motion: reduce)').matches||still();scrollTo({top:0,behavior:r?'auto':'smooth'});const tgt=document.getElementById('top')||document.querySelector('h1');if(tgt){if(!tgt.hasAttribute('tabindex'))tgt.setAttribute('tabindex','-1');tgt.focus({preventScroll:true})}})})();
+
+/* reviews ticker: pause while touched, resume a moment after */
+document.querySelectorAll('.rvt-m').forEach(m=>{let t;m.addEventListener('touchstart',()=>{clearTimeout(t);m.classList.add('rvp')},{passive:true});m.addEventListener('touchend',()=>{t=setTimeout(()=>m.classList.remove('rvp'),2500)},{passive:true})});

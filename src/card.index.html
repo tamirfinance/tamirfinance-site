@@ -179,27 +179,28 @@ footer p{margin:3px 0}
 .hp{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 </style>
 <style>
-/* Google reviews (card) */
-.rvc{padding-top:26px}
-.rvc-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.rvc-hd h2{margin:0}
-.rvc .gsum{display:none;align-items:center;gap:7px;font:600 13px var(--d);color:var(--tx2)}.rvc.has .gsum{display:flex}
-.glogo{width:20px;height:20px;flex:none}
-.gs{display:inline-flex;align-items:center;gap:5px}.gs b{font:800 17px var(--d);color:var(--ink)}
-.rvst{display:inline-flex;gap:1px;direction:ltr}.rvst i{width:14px;height:14px;display:inline-flex}.rvst svg{width:100%;height:100%;fill:#d7dde6}.rvst i.on svg{fill:#f5b301}.rvst i.hf svg{fill:#f5b301;opacity:.55}
-.rvc .rvl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.rvc:not(.has) .rvl,.rvc:not(.has) .rvn{display:none}
-.rc{border:1.5px solid var(--ln);border-radius:18px;padding:14px 16px;background:#fff}
-.rh{display:flex;align-items:center;gap:10px}.av{width:36px;height:36px;border-radius:50%;flex:none;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 16px var(--d);object-fit:cover}
-.rw{display:flex;flex-direction:column;line-height:1.3}.rn{font:700 14px var(--d);color:var(--ink);text-decoration:none}a.rn:hover{text-decoration:underline}
-.rm{display:flex;align-items:center;gap:8px}.rm small{font:12px var(--d);color:var(--tx2)}.rm .rvst i{width:12px;height:12px}
-.rvtx{margin:8px 0 0;font:15px/1.6 var(--d);color:var(--tx);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.rvtx.open{display:block}
-.rmore{border:0;background:none;padding:2px 0 0;font:600 13px var(--d);color:var(--navy);cursor:pointer;text-decoration:underline}
-.rl{display:inline-block;margin-top:6px;font:12px var(--d);color:var(--tx2)}
-.rdemo{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:#fff6e8;color:#7a4300;font:600 12px var(--d)}
-.rvn{margin:10px 0 0;font:12px/1.5 var(--d);color:var(--tx2)}
-.rva{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
-.rbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:999px;border:1.5px solid var(--ln);background:#fff;color:var(--ink);text-decoration:none;font:700 15px var(--d);box-shadow:0 6px 16px rgba(8,29,56,.07)}.rbtn:hover{border-color:var(--navy)}
-.rva [hidden]{display:none!important}
-.rall{font:600 14px var(--d);color:var(--navy);white-space:nowrap}
+/* Google reviews ticker (card) */
+.rvt-c{padding:26px 0 0}
+.rvt-c .rvt-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 20px 12px}.rvt-c h2{margin:0}
+.gbadge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--ln);text-decoration:none;color:var(--tx2);font:500 12px var(--d)}
+.gbadge b{font:800 15px var(--d);color:var(--ink)}
+.glogo{width:16px;height:16px;flex:none}
+.rvst{display:inline-flex;gap:1px;direction:ltr}.rvst i{width:12px;height:12px;display:inline-flex}.rvst svg{width:100%;height:100%;fill:#f5b301}
+.rvt-m{overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.rvt-m:focus-visible{outline:3px solid var(--or2);outline-offset:-3px}
+.rvt-v{display:flex;width:max-content}
+.rvt-l{list-style:none;margin:0;padding:4px 0 8px;display:flex;align-items:stretch;gap:10px;padding-inline-end:10px}
+.rvc{direction:rtl;flex:none;width:240px;background:#fff;border:1.5px solid var(--ln);border-radius:16px;padding:12px 14px 10px;display:flex;flex-direction:column}
+.rvc-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.rvc-h b{font:700 13px var(--d);color:var(--ink)}
+.rvc p{margin:6px 0 0;font:13.5px/1.55 var(--d);color:var(--tx)}
+.rvc small{margin-top:auto;padding-top:6px;font:11.5px var(--d);color:var(--tx2)}
+.rvt-c .rvt-f{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:10px 20px 0;font:12px var(--d);color:var(--tx2)}
+.rvt-c .rvt-f>span{flex-basis:100%}
+.rvt-f a{color:var(--navy);font-weight:600}
+.rvt-w{display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:6px 14px;border-radius:999px;border:1.5px solid var(--ln);background:#fff;font-size:13px}
+@media(prefers-reduced-motion:no-preference){.rvt-v{animation:rvtm 45s linear infinite}.rvt-m:hover .rvt-v,.rvt-m:focus .rvt-v,.rvt-m.rvp .rvt-v{animation-play-state:paused}@keyframes rvtm{to{transform:translateX(-50%)}}}
+@media(prefers-reduced-motion:reduce){.rvt-m{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.rvt-l[aria-hidden]{display:none}}
+.still .rvt-v{animation:none!important}.still .rvt-m{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.still .rvt-l[aria-hidden]{display:none}
 </style>
 </head>
 <body>
@@ -236,14 +237,7 @@ footer p{margin:3px 0}
 
 
 
-  <section class="rvc" data-rvw data-max="2" aria-labelledby="rvc-h">
-    <div class="rvc-hd"><h2 id="rvc-h">ביקורות ב-Google</h2><div class="gsum"><svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FBBC05" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#EA4335" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#34A853" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#4285F4" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg><span class="gs"><b data-r="score"></b><span data-r="stars"></span></span><small data-r="count"></small></div></div>
-    <ul class="rvl" data-r="list"></ul>
-    <p class="rvn">הביקורות נטענות מ-Google Maps ומוצגות כפי שנכתבו, לפי סדר הרלוונטיות של Google.</p>
-    <div class="rva"><a class="rbtn" href="https://g.page/r/CTHT2MOrjtsYEAE/review" target="_blank" rel="noopener"><svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FBBC05" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#EA4335" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#34A853" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#4285F4" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg><span>כתבו ביקורת ב-Google</span></a><a class="rall" data-r="all" href="#" hidden target="_blank" rel="noopener">לכל הביקורות</a></div>
-  </section>
-
-  <section>
+  %REVIEWS%  <section>
     <h2>פרטי קשר</h2>
     <div class="list">
       <a class="row" href="tel:0542273544"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i><span><small>נייד</small><b class="ltr">054-2273544</b></span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
@@ -263,11 +257,12 @@ footer p{margin:3px 0}
     <p>המידע כללי בלבד ואינו מותאם לצרכים של כל אדם.</p>
     <details><summary>הצהרת נגישות ופרטיות</summary>
       <p>הכרטיס הותאם לתקן הישראלי ת"י 5568 (WCAG 2.0, רמה AA): ניווט במקלדת, ניגודיות, תיאורי תמונות, ואפשרות לעצור את האנימציה בכפתור שבראש הכרטיס. נתקלתם בבעיית נגישות? פנו אלינו: טלפון 073-3348804, office@tamirfinance.co.il.</p>
-      <p>הכרטיס אינו משתמש בעוגיות. פרטים שתשאירו בטופס (שם וטלפון) נשלחים למשרד ונשמרים בחשבון Google Workspace של המשרד. כדי לסנן פניות של תוכנות אוטומטיות, הטופס נעזר בשירות האימות Cloudflare Turnstile. אזור הביקורות מוצג מ-Google Maps, ותמונות הפרופיל של כותבי הביקורות נטענות משרתי Google. פנייה בטופס, בוואטסאפ, בטלפון או במייל נשלחת רק ביוזמתכם, ומשמשת לחזרה אליכם בלבד.</p>
+      <p>הכרטיס אינו משתמש בעוגיות. פרטים שתשאירו בטופס (שם וטלפון) נשלחים למשרד ונשמרים בחשבון Google Workspace של המשרד. כדי לסנן פניות של תוכנות אוטומטיות, הטופס נעזר בשירות האימות Cloudflare Turnstile. פנייה בטופס, בוואטסאפ, בטלפון או במייל נשלחת רק ביוזמתכם, ומשמשת לחזרה אליכם בלבד.</p>
     </details>
   </footer>
 </main>
 <script>
+document.querySelectorAll('.rvt-m').forEach(m=>{let t;m.addEventListener('touchstart',()=>{clearTimeout(t);m.classList.add('rvp')},{passive:true});m.addEventListener('touchend',()=>{t=setTimeout(()=>m.classList.remove('rvp'),2500)},{passive:true})});
 const $=i=>document.getElementById(i);const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* hero animated background: silk ribbons of lines, rotating arcs from the logo, rising particles */
 (()=>{const cv=$('fx');if(!cv||!cv.getContext)return;const cx=cv.getContext('2d');let W=0,H=0,dpr=1,t=0,run=true,vis=true;
@@ -319,7 +314,5 @@ f.addEventListener('submit',async e=>{e.preventDefault();const n=f.elements.n.va
   d.classList.add('sent');m.textContent='תודה! הפרטים התקבלו, ונחזור אליכם בהקדם.';f.elements.n.value='';f.elements.p.value='';b.textContent='נשלח ✓'}
  catch(err){b.disabled=false;b.textContent='שליחת הפרטים';if(typeof tsId==="string"&&window.turnstile)try{turnstile.reset(tsId)}catch(x){}m.innerHTML='השליחה לא הצליחה. אפשר לנסות שוב או להתקשר ל-<a href="tel:0542273544">054-2273544</a>.'}})})();
 </script>
-<script>
-%REVIEWS_JS%</script>
 </body>
 </html>

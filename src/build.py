@@ -42,14 +42,29 @@ Q=[dict(c='חיסכון פנסיוני',q='האם אתם יודעים כמה כ�
  dict(c='הגנה על המשפחה',q='האם יש למשפחה ביטוח חיים, בנוסף לביטוח המשכנתא?',t='ביטוח חיים למשפחה',r='ביטוח המשכנתא משלם לבנק, לא למשפחה.',a='life'),
  dict(c='פרישה',q='האם אתם יודעים מה תהיה הקצבה החודשית הצפויה שלכם בפרישה?',t='הערכת הקצבה ותכנון פרישה',r='ככל שבודקים מוקדם יותר, יש יותר מקום לשפר.',a='retirement')]
 FL=''.join(f'<li><a href="/{i}/">{by[i]["svc"]}</a></li>' for i in ['savings-policy','gemel','study-fund','pension','retirement','health','life','employers'])
-body=open(SRC+'/body.html',encoding='utf-8').read()
+# ---------- Google reviews ticker (manual list in reviews.json) ----------
+import html as _h
+_RV=json.load(open(SRC+'/reviews.json',encoding='utf-8'))
+_G='<svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FBBC05" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#EA4335" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#34A853" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#4285F4" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>'
+_STAR='<svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>'
+def _stars(n):return '<span class="rvst" role="img" aria-label="'+str(n)+' מתוך 5 כוכבים">'+''.join('<i aria-hidden="true">'+_STAR+'</i>' for _ in range(int(n)))+'</span>'
+def _items():
+    return ''.join('<li class="rvc"><div class="rvc-h">'+_stars(r['stars'])+'<b>'+_h.escape(r['name'])+'</b></div><p>'+_h.escape(r['text']).replace('\n','<br>')+'</p><small>'+_h.escape(r['date'])+' · Google</small></li>' for r in _RV['reviews'])
+def reviews_ticker(kind):
+    cnt=_RV['count'];cs=('ביקורת אחת' if cnt==1 else f'{cnt} ביקורות')
+    badge=f'<a class="gbadge" href="{_RV["profile"]}" target="_blank" rel="noopener" aria-label="דירוג {_RV["rating"]} מתוך 5, {cs} ב-Google">{_G}<b>{_RV["rating"]}</b>{_stars(5)}<span>{cs}</span></a>'
+    track=f'<div class="rvt-m" tabindex="0" aria-label="ביקורות לקוחות, רצועה נגללת"><div class="rvt-v"><ul class="rvt-l">{_items()}</ul><ul class="rvt-l" aria-hidden="true">{_items()}</ul></div></div>'
+    links=f'<p class="rvt-f"><span>מבחר ביקורות מהפרופיל בגוגל, כפי שנכתבו.</span><a href="{_RV["profile"]}" target="_blank" rel="noopener">לכל הביקורות בגוגל</a><a class="rvt-w" href="{_RV["write"]}" target="_blank" rel="noopener">{_G}כתבו ביקורת</a></p>'
+    if kind=='site':
+        return f'<section class="rvt" aria-labelledby="rvt-h"><div class="w rvt-top"><h2 class="rvt-h" id="rvt-h">לקוחות <em>ממליצים</em></h2>{badge}</div>{track}<div class="w">{links}</div></section>\n\n'
+    return f'<section class="rvt rvt-c" aria-labelledby="rvt-h"><div class="rvt-top"><h2 id="rvt-h">ביקורות ב-Google</h2>{badge}</div>{track}{links}</section>\n\n'
+body=open(SRC+'/body.html',encoding='utf-8').read().replace('%REVIEWS%',reviews_ticker('site'))
 rep={'%MQ%':mq,'%CO%':co,'%COL%':col,'%SV_A%':''.join(card(x,big=(k<2),d=k) for k,x in enumerate(C.SV_A)),'%SV_B%':''.join(card(x,d=k) for k,x in enumerate(C.SV_B)),
 '%SV_C%':''.join(card(x,d=k) for k,x in enumerate(C.SV_C)),'%SV_D%':''.join(card(x) for x in C.SV_D),'%KB%':''.join(kb(x,k%3) for k,x in enumerate(C.KB)),
 '%ARTS%':''.join(art(a) for a in C.A if a.get('legal')),'%FLINKS%':FL}
 for k,v in rep.items():body=body.replace(k,v)
-RJS=open(SRC+'/reviews.js',encoding='utf-8').read()
 js=open(SRC+'/app.js',encoding='utf-8').read().replace('%QDATA%',json.dumps(Q,ensure_ascii=False)).replace('%PAGES%',json.dumps(PAGES))
-FC=json.load(open(SRC+'/forms.json',encoding='utf-8'));js=js+'\n'+RJS;js=js.replace('%TF_FORM%',FC['endpoint']).replace('%TF_TS%',FC['turnstile_sitekey'])
+FC=json.load(open(SRC+'/forms.json',encoding='utf-8'));js=js.replace('%TF_FORM%',FC['endpoint']).replace('%TF_TS%',FC['turnstile_sitekey'])
 css=open(SRC+'/head.css',encoding='utf-8').read()
 desc='אתר תדמית יוקרתי בעברית לסוכנות ביטוח, פנסיה ופיננסים. פתיח כהה עם רקע מונפש של קווים כתומים וכחולים וכותרת ענקית, נתוני הסוכנות שעולים בגלילה, תחומי פעילות שנפתחים לכתבות מלאות, גרף שנות חיסכון, שלבי עבודה, ציר תכנון פרישה, בדיקה פיננסית אישית עם ציון, מרכז ידע וטופס פנייה למשרד.'
 ld=json.dumps({"@context":"https://schema.org","@type":"InsuranceAgency","name":"תמיר יצחק סוכנות לביטוח, פנסיה ופיננסים","alternateName":"תמיר ביטוח ופיננסים","telephone":"+972-73-3348804","email":"office@tamirfinance.co.il","address":{"@type":"PostalAddress","streetAddress":"גזית 7","addressLocality":"פתח תקווה","addressCountry":"IL"},"areaServed":"IL","founder":{"@type":"Person","name":"תמיר יצחק"}},ensure_ascii=False).replace('<','\\u003c')
@@ -187,6 +202,6 @@ if len(sys.argv)>2:
     open(f'{D}/sitemap.xml','w',encoding='utf-8').write(sm)
     print('pages',len(PAGES))
     # card page
-    cs=open(SRC+'/card.index.html',encoding='utf-8').read().replace('%REVIEWS_JS%',RJS).replace('%TF_FORM%',FC['endpoint']).replace('%TF_TS%',FC['turnstile_sitekey'])
+    cs=open(SRC+'/card.index.html',encoding='utf-8').read().replace('%REVIEWS%',reviews_ticker('card')).replace('%TF_FORM%',FC['endpoint']).replace('%TF_TS%',FC['turnstile_sitekey'])
     if '.nw{' not in cs: cs=cs.replace('</style>','.nw{white-space:nowrap}</style>',1)
     os.makedirs(D+'/card',exist_ok=True);open(D+'/card/index.html','w',encoding='utf-8').write(nobr(cs))
