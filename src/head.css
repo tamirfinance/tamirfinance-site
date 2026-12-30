@@ -628,3 +628,9 @@ section:not(.num):not(.ret):not(.time):not(.hero) h2 em{color:var(--orl)}
 @media(prefers-reduced-motion:reduce){.rvt-m{-webkit-mask-image:none;mask-image:none}.rvt-l[aria-hidden]{display:none}}
 .a11y-still .rvt-m{-webkit-mask-image:none;mask-image:none}.a11y-still .rvt-l[aria-hidden]{display:none}
 .a11y-hc .rvt{background:#000}.a11y-hc .rvt-h,.a11y-hc .rvt-f{color:#fff}
+/* hero rating badge -> reviews strip */
+.hrv{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#e8eef6;text-decoration:none;font:500 14.5px var(--b);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+.hrv:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5)}
+.hrv b{font:700 16px var(--d);color:#fff}.hrv .glogo{width:18px;height:18px;background:#fff;border-radius:50%;padding:2px}
+.hrv .rvst i{width:14px;height:14px}
+@media(max-width:1280px) and (min-width:1121px){nav .nrv{display:none}}

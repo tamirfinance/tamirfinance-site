@@ -50,15 +50,18 @@ _STAR='<svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 
 def _stars(n):return '<span class="rvst" role="img" aria-label="'+str(n)+' מתוך 5 כוכבים">'+''.join('<i aria-hidden="true">'+_STAR+'</i>' for _ in range(int(n)))+'</span>'
 def _items():
     return ''.join('<li class="rvc"><div class="rvc-h">'+_stars(r['stars'])+'<b><bdi>'+_h.escape(r['name'])+'</bdi></b></div><p>'+_h.escape(r['text']).replace('\n','<br>')+'</p><small>'+_h.escape(r['date'])+' · Google</small></li>' for r in _RV['reviews'])
+def hero_rating():
+    cnt=_RV['count'];cs=('ביקורת אחת' if cnt==1 else f'{cnt} ביקורות')
+    return f'<a class="hrv anim a5" href="#reviews" aria-label="דירוג {_RV["rating"]} מתוך 5 לפי {cs} בגוגל, מעבר לביקורות">{_G}{_stars(5)}<b>{_RV["rating"]}</b><span>· {cs} בגוגל</span></a>'
 def reviews_ticker(kind):
     cnt=_RV['count'];cs=('ביקורת אחת' if cnt==1 else f'{cnt} ביקורות')
     badge=f'<a class="gbadge" href="{_RV["profile"]}" target="_blank" rel="noopener" aria-label="דירוג {_RV["rating"]} מתוך 5, {cs} ב-Google">{_G}<b>{_RV["rating"]}</b>{_stars(5)}<span>{cs}</span></a>'
     track=f'<div class="rvt-m" tabindex="0" aria-label="ביקורות לקוחות, רצועה נגללת"><div class="rvt-v"><ul class="rvt-l">{_items()}</ul><ul class="rvt-l" aria-hidden="true">{_items()}</ul></div></div>'
     links=f'<p class="rvt-f"><span>מבחר ביקורות מהפרופיל בגוגל, כפי שנכתבו.</span><a href="{_RV["profile"]}" target="_blank" rel="noopener">לכל הביקורות בגוגל</a><a class="rvt-w" href="{_RV["write"]}" target="_blank" rel="noopener">{_G}כתבו ביקורת</a></p>'
     if kind=='site':
-        return f'<section class="rvt" aria-labelledby="rvt-h"><div class="w rvt-top"><h2 class="rvt-h" id="rvt-h">לקוחות <em>ממליצים</em></h2>{badge}</div>{track}<div class="w">{links}</div></section>\n\n'
+        return f'<section class="rvt" id="reviews" aria-labelledby="rvt-h"><div class="w rvt-top"><h2 class="rvt-h" id="rvt-h">לקוחות <em>ממליצים</em></h2>{badge}</div>{track}<div class="w">{links}</div></section>\n\n'
     return f'<section class="rvt rvt-c" aria-labelledby="rvt-h"><div class="rvt-top"><h2 id="rvt-h">ביקורות ב-Google</h2>{badge}</div>{track}{links}</section>\n\n'
-body=open(SRC+'/body.html',encoding='utf-8').read().replace('%REVIEWS%',reviews_ticker('site'))
+body=open(SRC+'/body.html',encoding='utf-8').read().replace('%REVIEWS%',reviews_ticker('site')).replace('%HRV%',hero_rating())
 rep={'%MQ%':mq,'%CO%':co,'%COL%':col,'%SV_A%':''.join(card(x,big=(k<2),d=k) for k,x in enumerate(C.SV_A)),'%SV_B%':''.join(card(x,d=k) for k,x in enumerate(C.SV_B)),
 '%SV_C%':''.join(card(x,d=k) for k,x in enumerate(C.SV_C)),'%SV_D%':''.join(card(x) for x in C.SV_D),'%KB%':''.join(kb(x,k%3) for k,x in enumerate(C.KB)),
 '%ARTS%':''.join(art(a) for a in C.A if a.get('legal')),'%FLINKS%':FL}
@@ -117,7 +120,7 @@ if len(sys.argv)>2:
     raw=open(SRC+'/body.html',encoding='utf-8').read()
     hdr=raw[raw.index('<header id="hd">'):raw.index('</header>')+9]
     hdr=hdr.replace('<header id="hd">','<header id="hd" class="sc2" data-solid>').replace('href="#top"','href="/"').replace('aria-label="תמיר ביטוח ופיננסים, לראש העמוד"','aria-label="תמיר ביטוח ופיננסים, לדף הבית"')
-    hdr=_re.sub(r'href="#(about|services|process|retirement|knowledge|check)"',r'href="/#\1"',hdr)
+    hdr=_re.sub(r'href="#(about|services|process|retirement|knowledge|check|reviews)"',r'href="/#\1"',hdr)
     ct=raw[raw.index('<section class="ct" id="contact">'):]
     ct=ct[:ct.index('</section>')+10].replace('href="#a-privacy"','href="/#a-privacy"')
     ft=raw[raw.index('<footer>'):raw.index('</footer>')+9].replace('%FLINKS%',FL).replace('%COL%',col)
