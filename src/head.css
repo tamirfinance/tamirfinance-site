@@ -636,3 +636,15 @@ section:not(.num):not(.ret):not(.time):not(.hero) h2 em{color:var(--orl)}
 .hrv b{font:700 16px var(--d);color:#fff}.hrv .glogo{width:18px;height:18px;background:#fff;border-radius:50%;padding:2px}
 .hrv .rvst i{width:14px;height:14px}
 @media(max-width:1280px) and (min-width:1121px){nav .nrv{display:none}}
+
+/* floating WhatsApp (bottom, opposite corner to accessibility + back-to-top) */
+.fwa{position:fixed;inset-inline-start:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:53;display:flex;align-items:center;gap:8px;height:54px;padding:0 18px 0 16px;border-radius:999px;background:#11743a;color:#fff;text-decoration:none;font:700 15px var(--b);box-shadow:0 10px 26px rgba(8,29,56,.3);transition:opacity .25s,transform .25s}
+.fwa svg{width:26px;height:26px;flex:none}
+.fwa:hover{background:#0d5f2f}
+.fwa:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.fwa.off{opacity:0;transform:translateY(14px);pointer-events:none;visibility:hidden}
+header.mopen~.fwa{display:none}
+@media(max-width:600px){.fwa{inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:50px;width:50px;padding:0;justify-content:center}.fwa .fwt{display:none}}
+@media(prefers-reduced-motion:reduce){.fwa{transition:none}}
+@media print{.fwa{display:none}}
+@media(max-width:1380px) and (min-width:1121px){nav .nct{display:none}}

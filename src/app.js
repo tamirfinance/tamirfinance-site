@@ -146,3 +146,8 @@ m.addEventListener('wheel',()=>{stop();go(2500)},{passive:true});
 m.addEventListener('focusin',()=>{if(window.__rvKb)stop()});m.addEventListener('focusout',()=>go(400));
 m.addEventListener('scroll',()=>{if(hold&&!stillNow()){const h=half();if(h>0){if(m.scrollLeft>=h)m.scrollLeft-=h;else if(m.scrollLeft<=0)m.scrollLeft+=h}}},{passive:true});
 requestAnimationFrame(step)});
+
+/* floating WhatsApp steps aside while the contact section or footer is on screen (they carry the same link) */
+(()=>{const w=$('fwa');if(!w||!('IntersectionObserver' in window))return;const seen=new Set();
+ const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));w.classList.toggle('off',seen.size>0)},{threshold:0.05});
+ ['contact'].forEach(id=>{const el=$(id);if(el)io.observe(el)});const ft=document.querySelector('footer');if(ft)io.observe(ft);})();
