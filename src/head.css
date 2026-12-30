@@ -613,7 +613,7 @@ section:not(.num):not(.ret):not(.time):not(.hero) h2 em{color:var(--orl)}
 .glogo{width:34px;height:34px;flex:none}
 .rvw .gs{display:flex;align-items:center;gap:10px}.rvw .gs b{font:700 44px/1 var(--x);color:var(--ink)}
 .rvw .gsum small{display:block;font:500 14px var(--b);color:var(--tx2);margin-top:2px}
-.st{display:inline-flex;gap:2px;direction:ltr}.st i{width:18px;height:18px;display:inline-flex}.st svg{width:100%;height:100%;fill:#d7dde6}.st i.on svg{fill:#f5b301}.st i.hf svg{fill:#f5b301;opacity:.55}
+.rvst{display:inline-flex;gap:2px;direction:ltr}.rvst i{width:18px;height:18px;display:inline-flex}.rvst svg{width:100%;height:100%;fill:#d7dde6}.rvst i.on svg{fill:#f5b301}.rvst i.hf svg{fill:#f5b301;opacity:.55}
 .rvl{list-style:none;margin:0;padding:0}
 .rvw .rvl{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .rvw:not(.has) .rvl,.rvw:not(.has) .rvn{display:none}
@@ -624,8 +624,8 @@ section:not(.num):not(.ret):not(.time):not(.hero) h2 em{color:var(--orl)}
 .rh{display:flex;align-items:center;gap:12px}
 .av{width:46px;height:46px;border-radius:50%;flex:none;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 19px var(--d);object-fit:cover}
 .rw{display:flex;flex-direction:column;line-height:1.35}.rn{font:700 16px var(--d);color:var(--ink);text-decoration:none}a.rn:hover{text-decoration:underline}
-.rm{display:flex;align-items:center;gap:10px}.rm small{font:13px var(--b);color:var(--tx2)}.rm .st i{width:14px;height:14px}
-.rt{margin:16px 0 0;font:16.5px/1.7 var(--b);color:var(--tx);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.rt.open{display:block}
+.rm{display:flex;align-items:center;gap:10px}.rm small{font:13px var(--b);color:var(--tx2)}.rm .rvst i{width:14px;height:14px}
+.rvtx{margin:16px 0 0;font:16.5px/1.7 var(--b);color:var(--tx);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.rvtx.open{display:block}
 .rmore{align-self:flex-start;border:0;background:none;padding:4px 0 0;font:600 14px var(--b);color:var(--navy);cursor:pointer;text-decoration:underline}
 .rl{margin-top:auto;padding-top:14px;font:13px var(--b);color:var(--tx2)}
 .rdemo{margin:18px 0 0;padding:10px 16px;border-radius:14px;background:#fff6e8;color:#7a4300;font:600 14px var(--b)}
