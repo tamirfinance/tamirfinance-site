@@ -342,6 +342,7 @@ a.ci:hover{border-color:#cdd8e6;box-shadow:var(--sh)}
 .ci small{display:block;color:var(--tx2);font-size:14px}
 .ci b{font:700 18px var(--d)}
 .fm{background:var(--soft);border-radius:30px;padding:34px 32px}
+#fm{scroll-margin-top:14px}
 .fm h3{font:700 24px var(--d);margin:0 0 6px}
 .fm p{color:var(--tx2);margin:0 0 20px;font-size:16px}
 .fm label{display:block;font:600 14px var(--b);margin:0 0 6px;color:var(--ink)}

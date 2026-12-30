@@ -25,7 +25,7 @@ def art(a):
         return f'<article id="art-{a["id"]}"><span class="acat">{a["cat"]}</span><h1>{a["title"]}</h1><p class="ald">{a["lead"]}</p>{b}<p class="disc">תמיר יצחק סוכנות לביטוח, פנסיה ופיננסים · גזית 7, פתח תקווה · 073-3348804 · office@tamirfinance.co.il</p></article>'
     return (f'<article id="art-{a["id"]}"><span class="acat">{a["cat"]}</span><h1>{a["title"]}</h1><p class="ald">{a["lead"]}</p>{b}'
             f'<div class="box"><b>בשורה התחתונה</b><p>{a["bottom"]}</p></div>'
-            f'<div class="afoot"><a class="btn b1" href="#contact">לתיאום פגישת היכרות</a><a class="btn b2" href="tel:0733348804">073-3348804</a></div>'
+            f'<div class="afoot"><a class="btn b1" href="#fm">לתיאום פגישת היכרות</a><a class="btn b2" href="tel:0733348804">073-3348804</a></div>'
             f'<p class="disc">המידע כללי בלבד, אינו מותאם לנתונים ולצרכים של כל אדם ואינו מהווה המלצה לפעולה. תנאי הכיסוי המחייבים הם אלה שבפוליסה ובתקנון הקופה.</p></article>')
 def kb(id,d):
     a=by[id];return f'<a class="ac rv d{d}" href="/{id}/"><span class="cv"><span>{a["cat"]}</span></span><div class="tx"><b>{a["title"]}</b><small>{a["card"]}</small><em>לקריאת הכתבה ←</em></div></a>'

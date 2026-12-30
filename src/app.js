@@ -104,7 +104,7 @@ function sendForm(f,msg,okText){const n=f.elements.n.value.trim(),p=f.elements.p
  postForm(f).then(()=>{f.classList.add('sent');msg.textContent=okText;f.querySelectorAll('input:not([type=hidden]),select,textarea').forEach(x=>{if(x.name==='bot-field')return;x.tagName==='SELECT'?x.selectedIndex=0:x.value=''});btn.textContent='נשלח ✓';})
  .catch(()=>{btn.disabled=false;btn.textContent=bt;tsReset(f);msg.innerHTML='השליחה לא הצליחה. אפשר לנסות שוב, להתקשר ל-<a href="tel:0733348804">073-3348804</a> או לכתוב ל-<a href="mailto:office@tamirfinance.co.il">office@tamirfinance.co.il</a>.'})}
 /* meeting buttons go to the in-page form and put the cursor in the name field */
-document.querySelectorAll('a[href="#contact"]').forEach(l=>l.addEventListener('click',()=>setTimeout(()=>{const n=$('fm').elements.n;if(n)n.focus({preventScroll:true})},rm?0:700)));
+document.querySelectorAll('a[href="#fm"]').forEach(l=>l.addEventListener('click',()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;setTimeout(()=>{const n=$('fm').elements.n;if(n)n.focus({preventScroll:true})},rm?0:700)}));
 $('fm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;f.elements.subject.value='פגישת היכרות מהאתר: '+f.elements.n.value.trim()+' ('+f.elements.s.value+')';sendForm(f,$('fmsg'),'תודה! הפנייה התקבלה במשרד, ונחזור אליכם בהקדם.')});
 $('rform')&&$('rform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,nm=f.querySelector('#r1');if(nm&&nm.value.trim())f.elements.subject.value='בדיקה פיננסית אישית מהאתר: '+nm.value.trim();sendForm(e.target,$('rmsg'),'תודה! הסיכום התקבל במשרד, ונחזור אליכם בהקדם.')});
 
