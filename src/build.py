@@ -26,7 +26,8 @@ def art(a):
     return (f'<article id="art-{a["id"]}"><span class="acat">{a["cat"]}</span><h1>{a["title"]}</h1><p class="ald">{a["lead"]}</p>{b}'
             f'<div class="box"><b>בשורה התחתונה</b><p>{a["bottom"]}</p></div>'
             f'<div class="afoot"><a class="btn b1" href="#fm">לתיאום פגישת היכרות</a><a class="btn b2" href="tel:0733348804">073-3348804</a></div>'
-            f'<p class="disc">המידע כללי בלבד, אינו מותאם לנתונים ולצרכים של כל אדם ואינו מהווה המלצה לפעולה. תנאי הכיסוי המחייבים הם אלה שבפוליסה ובתקנון הקופה.</p></article>')
+            f'<p class="disc">המידע כללי בלבד, אינו מותאם לנתונים ולצרכים של כל אדם ואינו מהווה המלצה לפעולה. תנאי הכיסוי המחייבים הם אלה שבפוליסה ובתקנון הקופה.'
+            +(" תמיר יצחק סוכנות לביטוח, פנסיה ופיננסים פועלת ברישיון סוכן פנסיוני מס' "+C.LIC+"." if a.get('lic') else '')+'</p></article>')
 def kb(id,d):
     a=by[id];return f'<a class="ac rv d{d}" href="/{id}/"><span class="cv"><span>{a["cat"]}</span></span><div class="tx"><b>{a["title"]}</b><small>{a["card"]}</small><em>לקריאת הכתבה ←</em></div></a>'
 MQ=['פנסיה','קרנות השתלמות','גמל להשקעה','פוליסות חיסכון','תכנון פרישה','ביטוח בריאות','ביטוח חיים','אובדן כושר עבודה','ביטוח חיים למשכנתא','הסדרים למעסיקים']
@@ -142,7 +143,7 @@ if len(sys.argv)>2:
 @media(max-width:560px){.apw{padding-top:92px}}
 '''
     WAB='<a class="btn bwa owa" href="https://wa.me/972508883320?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%AA%D7%9E%D7%99%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener">וואטסאפ למשרד</a>'
-    TOPIC={'savings-policy':'פוליסת חיסכון / גמל להשקעה','gemel':'פוליסת חיסכון / גמל להשקעה','compare':'פוליסת חיסכון / גמל להשקעה','study-fund':'בדיקת תיק פנסיוני וחיסכון','pension':'בדיקת תיק פנסיוני וחיסכון','retirement':'תכנון פרישה','health':'ביטוח בריאות / חיים / אובדן כושר','life':'ביטוח בריאות / חיים / אובדן כושר','disability':'ביטוח בריאות / חיים / אובדן כושר','mortgage':'ביטוח חיים למשכנתא','employers':'הסדר פנסיוני למעסיקים','old-pension-funds':'בדיקת תיק פנסיוני וחיסכון'}
+    TOPIC={'savings-policy':'פוליסת חיסכון / גמל להשקעה','gemel':'פוליסת חיסכון / גמל להשקעה','compare':'פוליסת חיסכון / גמל להשקעה','study-fund':'בדיקת תיק פנסיוני וחיסכון','pension':'בדיקת תיק פנסיוני וחיסכון','retirement':'תכנון פרישה','health':'ביטוח בריאות / חיים / אובדן כושר','life':'ביטוח בריאות / חיים / אובדן כושר','disability':'ביטוח בריאות / חיים / אובדן כושר','mortgage':'ביטוח חיים למשכנתא','employers':'הסדר פנסיוני למעסיקים','old-pension-funds':'בדיקת תיק פנסיוני וחיסכון','inactive-pension-fund':'בדיקת תיק פנסיוני וחיסכון','har-habituach':'ביטוח בריאות / חיים / אובדן כושר'}
     def esc(s):return html.escape(s,quote=True)
     def desc(a):
         if a.get('meta'):return a['meta']
